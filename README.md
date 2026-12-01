@@ -14,16 +14,16 @@ This sketch is a modified version of SparkFun's **Example 8 – SPO2** from the 
 
 ## Parts list
 
-| Part | Notes | Where to buy |
-|---|---|---|
-| Adafruit Feather M0 WiFi (ATWINC1500) | Used in this build. Any Feather M0 board works; the WiFi isn't used. | [Adafruit (product 3010)](https://www.adafruit.com/product/3010) |
-| MAX30102 pulse oximeter / heart rate sensor module | I2C, address 0x57 | [Amazon – Diitao MAX30102](https://www.amazon.com/dp/B0BBDWLP86) |
-| ELEGOO 0.96" OLED display, SSD1306, 128×64, I2C (4-pin) | Address 0x3C. Works at 3.3 V. | [Amazon – ELEGOO 0.96" OLED](https://www.amazon.com/dp/B0D2RMQQHR) |
-| Breadboard (full size) and jumper wires | Any standard breadboard | — |
-| Micro-USB cable | Data cable (not charge-only) for uploading the sketch | — |
-| Rubber band or tape | Holds your finger on the sensor; steady pressure gives much better readings | — |
+| Photo | Part | Notes | Where to buy |
+|---|---|---|---|
+| <img src="images/part_feather_m0.jpg" alt="Adafruit Feather M0 WiFi" width="180"> | Adafruit Feather M0 WiFi (ATWINC1500) | Used in this build. Any Feather M0 board works; the WiFi isn't used. | [Adafruit (product 3010)](https://www.adafruit.com/product/3010) |
+| <img src="images/part_max30102.jpg" alt="MAX30102 sensor module" width="110"> | MAX30102 pulse oximeter / heart rate sensor module | I2C, address 0x57 | [Amazon – Diitao MAX30102](https://www.amazon.com/dp/B0BBDWLP86) |
+| <img src="images/part_oled.jpg" alt="0.96 inch SSD1306 OLED" width="120"> | ELEGOO 0.96" OLED display, SSD1306, 128×64, I2C (4-pin) | Address 0x3C. Works at 3.3 V. | [Amazon – ELEGOO 0.96" OLED](https://www.amazon.com/dp/B0D2RMQQHR) |
+| | Breadboard (full size) and jumper wires | Any standard breadboard | — |
+| | Micro-USB cable | Data cable (not charge-only) for uploading the sketch | — |
+| | Rubber band or tape | Holds your finger on the sensor; steady pressure gives much better readings | — |
 
-Links are for reference; equivalent parts from other sellers work the same way. Some boards come with the header pins unsoldered, so you may need to solder them before using a breadboard.
+Part photos are cropped from the build photo. Links are for reference; equivalent parts from other sellers work the same way. Some boards come with the header pins unsoldered, so you may need to solder them before using a breadboard.
 
 ## Wiring
 
@@ -31,7 +31,7 @@ Both modules share the I2C bus, so they connect to the same SDA and SCL pins on 
 
 ![Wiring diagram](images/wiring_diagram.png)
 
-In the photo, the outer breadboard rails are used as shared buses: one pair for 3V and GND, the other pair for SDA and SCL. Wire colors in the diagram: red = 3V, black = GND, yellow = SDA, green = SCL.
+The outer breadboard rails are used as shared buses: the **top** pair carries SDA and SCL, and the **bottom** pair carries 3V and GND. The diagram shows the Feather on the left with its USB port facing left, as in the build. Wire colors in the diagram: red = 3V, black = GND, yellow = SDA, green = SCL.
 
 | Module pin | Feather M0 pin |
 |---|---|
@@ -39,12 +39,15 @@ In the photo, the outer breadboard rails are used as shared buses: one pair for 
 | MAX30102 GND | GND |
 | MAX30102 SDA | SDA |
 | MAX30102 SCL | SCL |
+| MAX30102 GND (second pad), RD, IRD, INT | not connected |
 | OLED VCC | 3V |
 | OLED GND | GND |
 | OLED SDA | SDA |
 | OLED SCL | SCL |
 
 **Notes:**
+- **MAX30102 pins:** this module has 8 pads in two rows. The labels are printed on the **back** of the board: one row is `VIN SDA SCL GND`, the other is `GND RD IRD INT`. Only the `VIN SDA SCL GND` row is wired. Seen from the front (sensor side up), the left-to-right order is mirrored, so match pins by their printed labels, not by position.
+- **1V8 / 3V3 jumper:** the back of the MAX30102 board has a small solder jumper labeled `1V8` and `3V3` that sets the I2C signal voltage. It should be on **3V3**. At 1V8 the OLED may not respond.
 - The Feather M0 is a 3.3 V board, and its pins aren't 5 V tolerant. Power both modules from the **3V** pin.
 - On the Feather M0, A4 and A5 are **not** I2C pins (unlike the Arduino Uno). Use the pins labeled SDA and SCL.
 - I2C addresses: MAX30102 = `0x57`, OLED = `0x3C` (some modules use `0x3D`; change `OLED_ADDRESS` in the sketch if needed).
@@ -90,7 +93,7 @@ Install these from the Arduino Library Manager:
 
 - **No serial output:** the Feather M0 has native USB, so text printed before the Serial Monitor connects can be lost. Check that the monitor is set to 115200 baud and the correct port is selected.
 - **OLED not found:** check that the OLED's header pins are soldered and that VCC/GND aren't swapped. Run an I2C scanner sketch to see which addresses respond.
-- **OLED not found only when the MAX30102 is connected:** some MAX30102 modules (often the small purple boards) pull the I2C lines up to 1.8 V, which is too low for the SSD1306. Look for a 1.8V/3.3V solder jumper on the sensor board and set it to 3.3 V.
+- **OLED not found only when the MAX30102 is connected:** some MAX30102 modules (often the small purple boards) pull the I2C lines up to 1.8 V, which is too low for the SSD1306. On this board, check that the `1V8`/`3V3` solder jumper on the back is set to `3V3`.
 - **Invalid or jumpy readings:** hold your finger with steady, light pressure (a rubber band helps). Pressing too hard or moving changes blood flow and throws off the readings.
 
 ## Credits
@@ -101,6 +104,10 @@ Install these from the Arduino Library Manager:
 - OLED display libraries by Adafruit
 
 Please see the SparkFun library's license file for license details on the original code.
+
+## AI assistance
+
+This code and documentation were generated with the assistance of AI (Claude, by Anthropic) and may contain errors. Test the circuit and code yourself, and double-check the wiring before powering it on. Corrections and suggestions are welcome.
 
 ## Disclaimer
 

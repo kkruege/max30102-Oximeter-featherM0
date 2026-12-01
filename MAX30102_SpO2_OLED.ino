@@ -33,7 +33,10 @@
               GND -> GND                 GND -> GND
               SDA -> SDA                 SDA -> SDA
               SCL -> SCL                 SCL -> SCL
-              INT -> not connected
+              (other row: GND, RD, IRD, INT -> not connected)
+
+    MAX30102 pin labels are printed on the BACK of the board. Make sure the
+    1V8/3V3 jumper on the back is set to 3V3.
 
     The Feather M0 is a 3.3 V board and its pins are not 5 V tolerant,
     so power both modules from the 3V pin, not USB/5V.
@@ -50,6 +53,9 @@
     - SparkFun MAX3010x Pulse and Proximity Sensor Library
     - Adafruit SSD1306
     - Adafruit GFX Library
+
+  This code was generated with the assistance of AI (Claude, by Anthropic)
+  and may contain errors. Test it yourself before relying on it.
 
   Hobby/educational project - not a medical device.
 */
